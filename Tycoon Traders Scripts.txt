@@ -1,0 +1,146 @@
+--// UI Setup
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "PlayerUI"
+ScreenGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+
+-- Main Frame
+local MainFrame = Instance.new("Frame")
+MainFrame.Size = UDim2.new(0, 600, 0, 350)
+MainFrame.Position = UDim2.new(0.25, 0, 0.25, 0)
+MainFrame.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+MainFrame.BorderSizePixel = 0
+MainFrame.Parent = ScreenGui
+
+-- Sidebar
+local Sidebar = Instance.new("Frame")
+Sidebar.Size = UDim2.new(0, 120, 1, 0)
+Sidebar.BackgroundColor3 = Color3.fromRGB(10, 10, 10)
+Sidebar.Parent = MainFrame
+
+-- Sidebar Buttons
+local buttons = {"Search", "Player", "World", "Wood", "Slot", "Dupe", "Item", "Stacker", "Auto Buy", "Auto Build"}
+
+for i, name in ipairs(buttons) do
+	local btn = Instance.new("TextButton")
+	btn.Size = UDim2.new(1, 0, 0, 28)
+	btn.Position = UDim2.new(0, 0, 0, (i - 1) * 30)
+	btn.BackgroundColor3 = name == "Player" and Color3.fromRGB(180, 20, 20) or Color3.fromRGB(25, 25, 25)
+	btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	btn.Font = Enum.Font.SourceSansBold
+	btn.TextSize = 16
+	btn.Text = name
+	btn.Parent = Sidebar
+end
+
+-- Main Content Frame
+local Content = Instance.new("Frame")
+Content.Size = UDim2.new(1, -130, 1, -20)
+Content.Position = UDim2.new(0, 130, 0, 10)
+Content.BackgroundTransparency = 1
+Content.Parent = MainFrame
+
+-- Section Title
+local title = Instance.new("TextLabel")
+title.Text = "Movement Sliders"
+title.Font = Enum.Font.SourceSansBold
+title.TextSize = 18
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.BackgroundTransparency = 1
+title.Size = UDim2.new(1, 0, 0, 25)
+title.Parent = Content
+
+-- Slider Template
+local function createSlider(name, yPos, default, min, max)
+	local label = Instance.new("TextLabel")
+	label.Text = name .. ": " .. default
+	label.Font = Enum.Font.SourceSans
+	label.TextSize = 16
+	label.TextColor3 = Color3.fromRGB(255, 255, 255)
+	label.BackgroundTransparency = 1
+	label.Position = UDim2.new(0, 0, 0, yPos)
+	label.Size = UDim2.new(1, 0, 0, 25)
+	label.Parent = Content
+
+	local slider = Instance.new("Slider", Content)
+	slider.Position = UDim2.new(0, 0, 0, yPos + 20)
+	slider.Size = UDim2.new(0, 300, 0, 10)
+end
+
+-- Roblox doesn’t have built-in sliders, so we’ll use TextBoxes to represent values for simplicity:
+local function createValueBox(name, yPos, default)
+	local label = Instance.new("TextLabel")
+	label.Text = name
+	label.Font = Enum.Font.SourceSans
+	label.TextSize = 16
+	label.TextColor3 = Color3.fromRGB(255, 255, 255)
+	label.BackgroundTransparency = 1
+	label.Position = UDim2.new(0, 0, 0, yPos)
+	label.Size = UDim2.new(0, 120, 0, 25)
+	label.Parent = Content
+
+	local box = Instance.new("TextBox")
+	box.Size = UDim2.new(0, 80, 0, 25)
+	box.Position = UDim2.new(0, 140, 0, yPos)
+	box.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+	box.TextColor3 = Color3.fromRGB(255, 255, 255)
+	box.Font = Enum.Font.SourceSansBold
+	box.TextSize = 16
+	box.Text = tostring(default)
+	box.Parent = Content
+end
+
+-- Add movement sliders
+createValueBox("Walk speed", 40, 16)
+createValueBox("Sprint speed", 80, 65)
+createValueBox("Jump power", 120, 50)
+createValueBox("Fly speed", 160, 500)
+
+-- Toggles Section
+local togglesTitle = Instance.new("TextLabel")
+togglesTitle.Text = "Movement Toggles"
+togglesTitle.Font = Enum.Font.SourceSansBold
+togglesTitle.TextSize = 18
+togglesTitle.TextColor3 = Color3.fromRGB(255, 255, 255)
+togglesTitle.BackgroundTransparency = 1
+togglesTitle.Position = UDim2.new(0, 0, 0, 200)
+togglesTitle.Size = UDim2.new(1, 0, 0, 25)
+togglesTitle.Parent = Content
+
+-- Fly Keybind
+local keyLabel = Instance.new("TextLabel")
+keyLabel.Text = "Fly keybind"
+keyLabel.Font = Enum.Font.SourceSans
+keyLabel.TextSize = 16
+keyLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+keyLabel.BackgroundTransparency = 1
+keyLabel.Position = UDim2.new(0, 0, 0, 230)
+keyLabel.Size = UDim2.new(0, 120, 0, 25)
+keyLabel.Parent = Content
+
+local keyBox = Instance.new("TextBox")
+keyBox.Size = UDim2.new(0, 50, 0, 25)
+keyBox.Position = UDim2.new(0, 140, 0, 230)
+keyBox.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+keyBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+keyBox.Font = Enum.Font.SourceSansBold
+keyBox.TextSize = 16
+keyBox.Text = "Q"
+keyBox.Parent = Content
+
+-- Fly Toggle
+local flyToggle = Instance.new("TextButton")
+flyToggle.Size = UDim2.new(0, 60, 0, 25)
+flyToggle.Position = UDim2.new(0, 0, 0, 270)
+flyToggle.BackgroundColor3 = Color3.fromRGB(200, 0, 0)
+flyToggle.TextColor3 = Color3.fromRGB(255, 255, 255)
+flyToggle.Font = Enum.Font.SourceSansBold
+flyToggle.TextSize = 16
+flyToggle.Text = "Fly: OFF"
+flyToggle.Parent = Content
+
+local flyEnabled = false
+flyToggle.MouseButton1Click:Connect(function()
+	flyEnabled = not flyEnabled
+	flyToggle.Text = flyEnabled and "Fly: ON" or "Fly: OFF"
+	flyToggle.BackgroundColor3 = flyEnabled and Color3.fromRGB(0, 200, 0) or Color3.fromRGB(200, 0, 0)
+end)
